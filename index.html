@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plex Movie Slideshow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="slideshow-container">
+        <div id="poster-display"></div>
+        <div id="movie-info">
+            <h1 id="movie-title"></h1>
+            <p id="movie-year"></p>
+        </div>
+        <div id="loading">Caricamento...</div>
+        <div id="error" style="display: none;">
+            <p>Errore nel caricamento dei film</p>
+            <button onclick="location.reload()">Riprova</button>
+        </div>
+    </div>
+
+    <!-- Configuration Modal -->
+    <div id="config-modal" class="modal">
+        <div class="modal-content">
+            <h2>Configurazione Plex</h2>
+            <form id="config-form">
+                <div class="form-group">
+                    <label for="plex-url">URL Server Plex:</label>
+                    <input type="text" id="plex-url" placeholder="http://192.168.1.100:32400" required>
+                    <small>Es: http://192.168.1.100:32400 o http://localhost:32400</small>
+                </div>
+                <div class="form-group">
+                    <label for="plex-token">Token Plex:</label>
+                    <input type="text" id="plex-token" placeholder="Il tuo token Plex" required>
+                    <small>Come trovare il token: <a href="https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/" target="_blank">Guida</a></small>
+                </div>
+                <div class="form-group">
+                    <label for="library-id">ID Libreria Film (opzionale):</label>
+                    <input type="text" id="library-id" placeholder="Lascia vuoto per auto-rilevamento">
+                    <small>Se hai più librerie, specifica l'ID della libreria film</small>
+                </div>
+                <div class="form-group">
+                    <label for="rotation-interval">Intervallo Rotazione (secondi):</label>
+                    <input type="number" id="rotation-interval" value="10" min="3" max="60">
+                </div>
+                <button type="submit">Avvia Slideshow</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="settings-button" onclick="showConfig()" style="display: none;">⚙️</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
